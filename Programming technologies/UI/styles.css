@@ -1602,3 +1602,37 @@ body:has(#view-error:target) .spa-page-view.default-active-view {
     padding: 16px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   РОЛЕВОЙ КОНТРОЛЬ ДОСТУПА: ПАНЕЛЬ АДМИНИСТРАТОРА (RBAC)
+   Панель администратора доступна ТОЛЬКО при наличии класса .is-admin-mode!
+   -------------------------------------------------------------------------- */
+body:not(.is-admin-mode) #view-admin,
+body:not(.is-admin-mode) #view-admin:target {
+  display: none !important;
+}
+
+/* Заблокированная вкладка админки для обычных служащих */
+.nav-tab-admin.tab-locked {
+  color: var(--text-subtle) !important;
+}
+
+.nav-tab-admin.tab-locked:hover {
+  color: var(--color-danger) !important;
+  background-color: var(--color-danger-bg) !important;
+}
+
+.nav-tab-admin.tab-locked svg {
+  color: var(--color-danger) !important;
+}
+
+.role-pill-locked {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  letter-spacing: 0.03em;
+}

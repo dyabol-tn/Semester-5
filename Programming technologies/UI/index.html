@@ -11,9 +11,12 @@
 </head>
 <body id="app-root">
 
-
+  <!-- =========================================================================
+       ШАПКА ПОРТАЛА (HEADER) — ОТОБРАЖАЕТСЯ НА ВСЕХ СТРАНИЦАХ
+       ========================================================================= -->
   <header class="app-header">
     <div class="header-main-row">
+      <!-- Логотип и бренд -->
       <div class="brand-wrapper">
         <a href="#view-dashboard" class="brand-link" title="Перейти на главную">
           <div class="brand-icon-box">
@@ -29,7 +32,7 @@
         </a>
       </div>
 
-
+      <!-- Поисковая строка -->
       <form class="global-search" action="#view-timecards" method="get" role="search">
         <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
@@ -39,14 +42,14 @@
         <kbd class="search-kbd">Ctrl K</kbd>
       </form>
 
-
+      <!-- Информационные бейджи и статус Legacy DB -->
       <div class="header-meta">
         <div class="db-status-badge" title="Существующая корпоративная БД подключена в режиме только чтения">
           <span class="status-pulse-dot" aria-hidden="true"></span>
           <span class="db-status-label">Legacy DB: <strong>Read-Only</strong></span>
         </div>
 
-
+        <!-- Уведомления -->
         <a href="#modal-notifications" class="icon-btn" title="Уведомления">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -55,7 +58,7 @@
           <span class="badge-dot"></span>
         </a>
 
-
+        <!-- Профиль пользователя и переключатель роли -->
         <div class="user-profile-menu">
           <a href="#modal-login" class="user-card-link" title="Нажмите, чтобы сменить пользователя или войти под Администратором">
             <div class="user-avatar-circle">ИА</div>
@@ -71,7 +74,9 @@
       </div>
     </div>
 
-
+    <!-- =======================================================================
+         НАВИГАЦИОННАЯ ПАНЕЛЬ (TABS ROUTER)
+         ======================================================================= -->
     <nav class="app-nav" aria-label="Разделы системы">
       <div class="nav-inner-container">
         <ul class="nav-tab-list" role="tablist">
@@ -129,11 +134,16 @@
     </nav>
   </header>
 
-
+  <!-- =========================================================================
+       ОСНОВНАЯ ОБЛАСТЬ ПОРТАЛА (MAIN CONTENT)
+       ========================================================================= -->
   <main class="app-main-viewport">
 
-
+    <!-- =======================================================================
+         1. ЭКРАН: ОБЗОР (DASHBOARD)
+         ======================================================================= -->
     <section id="view-dashboard" class="spa-page-view default-active-view">
+      <!-- Системный баннер напоминания о выплате -->
       <aside class="notice-banner">
         <div class="notice-icon-circle">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
@@ -144,7 +154,7 @@
         <a href="#view-timecards" class="notice-action-btn">Проверить табели</a>
       </aside>
 
-
+      <!-- Верхний заголовок дашборда -->
       <header class="page-top-header">
         <div class="page-title-box">
           <h1 class="page-main-title">Личный кабинет сотрудника</h1>
@@ -162,7 +172,7 @@
         </div>
       </header>
 
-
+      <!-- Сетка KPI карточек (CSS Grid) -->
       <div class="kpi-metric-grid">
         <article class="metric-card">
           <div class="metric-header">
@@ -229,7 +239,7 @@
         </article>
       </div>
 
-
+      <!-- Раздел недавних записей (CSS Grid без <table>) -->
       <section class="content-panel">
         <div class="panel-header-row">
           <div>
@@ -249,52 +259,14 @@
             <div class="grid-th grid-th-right" role="columnheader">Действия</div>
           </div>
 
-          <div class="grid-body-row" role="row">
-            <div class="grid-td" role="cell">
-              <strong>04.11.2026</strong>
-              <span class="sub-label">Понедельник</span>
-            </div>
-            <div class="grid-td" role="cell">8.0 ч</div>
-            <div class="grid-td" role="cell"><span class="text-subtle">—</span></div>
-            <div class="grid-td" role="cell">204.00 BYN</div>
-            <div class="grid-td" role="cell"><span class="status-pill green">Approved</span></div>
-            <div class="grid-td grid-td-right" role="cell">
-              <a href="#modal-timecard-edit" class="btn-table-action" title="Редактировать">Изменить</a>
-            </div>
-          </div>
-
-          <div class="grid-body-row" role="row">
-            <div class="grid-td" role="cell">
-              <strong>05.11.2026</strong>
-              <span class="sub-label">Вторник</span>
-            </div>
-            <div class="grid-td" role="cell">8.0 ч</div>
-            <div class="grid-td" role="cell"><span class="text-subtle">—</span></div>
-            <div class="grid-td" role="cell">204.00 BYN</div>
-            <div class="grid-td" role="cell"><span class="status-pill green">Approved</span></div>
-            <div class="grid-td grid-td-right" role="cell">
-              <a href="#modal-timecard-edit" class="btn-table-action">Изменить</a>
-            </div>
-          </div>
-
-          <div class="grid-body-row row-accent-overtime" role="row">
-            <div class="grid-td" role="cell">
-              <strong>06.11.2026</strong>
-              <span class="sub-label">Среда</span>
-            </div>
-            <div class="grid-td" role="cell">10.0 ч</div>
-            <div class="grid-td" role="cell"><span class="status-pill amber">+2.0 ч сверхурочно</span></div>
-            <div class="grid-td" role="cell"><strong>280.50 BYN</strong></div>
-            <div class="grid-td" role="cell"><span class="status-pill blue">Submitted</span></div>
-            <div class="grid-td grid-td-right" role="cell">
-              <a href="#modal-timecard-edit" class="btn-table-action">Изменить</a>
-            </div>
-          </div>
+          <!-- Динамические строки генерируются JavaScript DOM API -->
         </div>
       </section>
     </section>
 
-
+    <!-- =======================================================================
+         2. ЭКРАН: ТАБЕЛИ УЧЕТА ВРЕМЕНИ (#view-timecards)
+         ======================================================================= -->
     <section id="view-timecards" class="spa-page-view">
       <header class="page-top-header">
         <div class="page-title-box">
@@ -309,7 +281,7 @@
         </div>
       </header>
 
-
+      <!-- Панель фильтров и сортировки -->
       <section class="controls-toolbar">
         <form class="toolbar-filter-form" action="#view-timecards" method="get">
           <div class="field-item">
@@ -339,7 +311,7 @@
           </div>
         </form>
 
-
+        <!-- Кнопки сортировки (по ТЗ) -->
         <div class="sort-bar-row">
           <span class="sort-bar-label">Сортировка:</span>
           <div class="sort-pill-group">
@@ -351,7 +323,7 @@
         </div>
       </section>
 
-
+      <!-- Основная сетка табелей (CSS Grid без table) -->
       <div class="modern-grid-table full-timecards-grid" role="region" aria-label="Карточки табелей">
         <div class="grid-head-row" role="row">
           <div class="grid-th" role="columnheader">Номер табеля</div>
@@ -363,87 +335,10 @@
           <div class="grid-th grid-th-right" role="columnheader">Операции</div>
         </div>
 
-        <div class="grid-body-row" role="row">
-          <div class="grid-td" role="cell"><strong>#TC-101-01</strong></div>
-          <div class="grid-td" role="cell">01.11.2026</div>
-          <div class="grid-td" role="cell">8.0 ч</div>
-          <div class="grid-td" role="cell"><span class="text-subtle">—</span></div>
-          <div class="grid-td" role="cell">204.00 BYN</div>
-          <div class="grid-td" role="cell"><span class="status-pill green">Approved</span></div>
-          <div class="grid-td grid-td-right" role="cell">
-            <div class="table-actions-cluster">
-              <a href="#modal-timecard-edit" class="btn-icon-link" title="Редактировать">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-              </a>
-              <a href="#modal-confirm-delete" class="btn-icon-link text-danger" title="Удалить запись">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-body-row" role="row">
-          <div class="grid-td" role="cell"><strong>#TC-101-02</strong></div>
-          <div class="grid-td" role="cell">02.11.2026</div>
-          <div class="grid-td" role="cell">8.0 ч</div>
-          <div class="grid-td" role="cell"><span class="text-subtle">—</span></div>
-          <div class="grid-td" role="cell">204.00 BYN</div>
-          <div class="grid-td" role="cell"><span class="status-pill green">Approved</span></div>
-          <div class="grid-td grid-td-right" role="cell">
-            <div class="table-actions-cluster">
-              <a href="#modal-timecard-edit" class="btn-icon-link" title="Редактировать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a>
-              <a href="#modal-confirm-delete" class="btn-icon-link text-danger" title="Удалить запись"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-body-row" role="row">
-          <div class="grid-td" role="cell"><strong>#TC-101-03</strong></div>
-          <div class="grid-td" role="cell">03.11.2026</div>
-          <div class="grid-td" role="cell">8.0 ч</div>
-          <div class="grid-td" role="cell"><span class="text-subtle">—</span></div>
-          <div class="grid-td" role="cell">204.00 BYN</div>
-          <div class="grid-td" role="cell"><span class="status-pill green">Approved</span></div>
-          <div class="grid-td grid-td-right" role="cell">
-            <div class="table-actions-cluster">
-              <a href="#modal-timecard-edit" class="btn-icon-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a>
-              <a href="#modal-confirm-delete" class="btn-icon-link text-danger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-body-row" role="row">
-          <div class="grid-td" role="cell"><strong>#TC-101-04</strong></div>
-          <div class="grid-td" role="cell">04.11.2026</div>
-          <div class="grid-td" role="cell">8.0 ч</div>
-          <div class="grid-td" role="cell"><span class="text-subtle">—</span></div>
-          <div class="grid-td" role="cell">204.00 BYN</div>
-          <div class="grid-td" role="cell"><span class="status-pill green">Approved</span></div>
-          <div class="grid-td grid-td-right" role="cell">
-            <div class="table-actions-cluster">
-              <a href="#modal-timecard-edit" class="btn-icon-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a>
-              <a href="#modal-confirm-delete" class="btn-icon-link text-danger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-body-row row-accent-overtime" role="row">
-          <div class="grid-td" role="cell"><strong>#TC-101-05</strong></div>
-          <div class="grid-td" role="cell">05.11.2026</div>
-          <div class="grid-td" role="cell">10.0 ч</div>
-          <div class="grid-td" role="cell"><span class="status-pill amber">2.0 ч x 1.5</span></div>
-          <div class="grid-td" role="cell"><strong>280.50 BYN</strong></div>
-          <div class="grid-td" role="cell"><span class="status-pill blue">Submitted</span></div>
-          <div class="grid-td grid-td-right" role="cell">
-            <div class="table-actions-cluster">
-              <a href="#modal-timecard-edit" class="btn-icon-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a>
-              <a href="#modal-confirm-delete" class="btn-icon-link text-danger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a>
-            </div>
-          </div>
-        </div>
+        <!-- Динамические строки табелей генерируются JavaScript DOM API -->
       </div>
 
-
+      <!-- Пагинация и кнопка дозагрузки страниц -->
       <footer class="table-footer-pagination">
         <span class="pagination-counter-text">Показано 5 из 48 записей</span>
         <button type="button" class="action-btn btn-outline btn-load-more">
@@ -462,7 +357,9 @@
       </footer>
     </section>
 
-
+    <!-- =======================================================================
+         3. ЭКРАН: ЗАКАЗЫ НА ПОСТАВКУ (ДЛЯ КОМИССИОНЕРОВ) (#view-sales-orders)
+         ======================================================================= -->
     <section id="view-sales-orders" class="spa-page-view">
       <header class="page-top-header">
         <div class="page-title-box">
@@ -510,7 +407,9 @@
       </div>
     </section>
 
-
+    <!-- =======================================================================
+         4. ЭКРАН: РАСЧЕТНЫЕ ЧЕКИ (PAYCHECKS) (#view-paychecks)
+         ======================================================================= -->
     <section id="view-paychecks" class="spa-page-view">
       <header class="page-top-header">
         <div class="page-title-box">
@@ -519,7 +418,7 @@
         </div>
       </header>
 
-
+      <!-- Детальный официальный расчетный листок (объект chk1 из Modelio) -->
       <article class="official-paycheck-document">
         <div class="doc-header-strip">
           <div class="doc-brand">
@@ -573,7 +472,9 @@
       </article>
     </section>
 
-
+    <!-- =======================================================================
+         5. ЭКРАН: ОТПУСКА (28 РАБОЧИХ ДНЕЙ) (#view-vacations)
+         ======================================================================= -->
     <section id="view-vacations" class="spa-page-view">
       <header class="page-top-header">
         <div class="page-title-box">
@@ -628,7 +529,10 @@
       </div>
     </section>
 
-
+    <!-- =======================================================================
+         6. ЭКРАН: ПАНЕЛЬ АДМИНИСТРАТОРА (#view-admin)
+         (Полноценное кадровое администрирование: добавление/редактирование/удаление)
+         ======================================================================= -->
     <section id="view-admin" class="spa-page-view">
       <header class="page-top-header">
         <div class="page-title-box">
@@ -650,7 +554,7 @@
         </div>
       </header>
 
-
+      <!-- Админские карточки KPI -->
       <div class="kpi-metric-grid admin-metrics-grid">
         <article class="metric-card">
           <div class="metric-header">
@@ -692,7 +596,7 @@
         </article>
       </div>
 
-
+      <!-- Фильтры поиска служащих -->
       <section class="controls-toolbar">
         <form class="toolbar-filter-form" action="#view-admin" method="get">
           <div class="field-item search-field">
@@ -732,7 +636,7 @@
         </div>
       </section>
 
-
+      <!-- Список служащих в CSS Grid (БЕЗ <table>) -->
       <div class="modern-grid-table admin-employees-grid" role="region" aria-label="Справочник сотрудников">
         <div class="grid-head-row" role="row">
           <div class="grid-th" role="columnheader">ID</div>
@@ -744,7 +648,7 @@
           <div class="grid-th grid-th-right" role="columnheader">Управление</div>
         </div>
 
-
+        <!-- 1. Почасовик -->
         <div class="grid-body-row" role="row">
           <div class="grid-td" role="cell"><strong>#101</strong></div>
           <div class="grid-td" role="cell">
@@ -763,7 +667,7 @@
           </div>
         </div>
 
-
+        <!-- 2. Окладник -->
         <div class="grid-body-row" role="row">
           <div class="grid-td" role="cell"><strong>#102</strong></div>
           <div class="grid-td" role="cell">
@@ -782,7 +686,7 @@
           </div>
         </div>
 
-
+        <!-- 3. Комиссионер -->
         <div class="grid-body-row" role="row">
           <div class="grid-td" role="cell"><strong>#103</strong></div>
           <div class="grid-td" role="cell">
@@ -801,7 +705,7 @@
           </div>
         </div>
 
-
+        <!-- 4. Почасовик (Польша) -->
         <div class="grid-body-row" role="row">
           <div class="grid-td" role="cell"><strong>#104</strong></div>
           <div class="grid-td" role="cell">
@@ -821,7 +725,7 @@
         </div>
       </div>
 
-
+      <!-- Пагинация списка сотрудников -->
       <footer class="table-footer-pagination">
         <span class="pagination-counter-text">Показано 4 из 186 служащих</span>
         <button type="button" class="action-btn btn-outline btn-load-more">
@@ -831,7 +735,9 @@
       </footer>
     </section>
 
-
+    <!-- =======================================================================
+         7. ЭКРАН: ОТЧЕТЫ И АНАЛИТИКА (#view-reports)
+         ======================================================================= -->
     <section id="view-reports" class="spa-page-view">
       <header class="page-top-header">
         <div class="page-title-box">
@@ -876,7 +782,10 @@
       </div>
     </section>
 
-
+    <!-- =======================================================================
+         8. ЭКРАН: СОСТОЯНИЯ ОШИБОК (#view-error) — ПО ТРЕБОВАНИЮ ТЗ
+         (Соблюдение логики ошибок: 403 Forbidden, 404 Not Found, 422 Валидация)
+         ======================================================================= -->
     <section id="view-error" class="spa-page-view">
       <div class="error-view-wrapper">
         <div class="error-illustration-box">
@@ -894,7 +803,7 @@
           сотрудника либо вызова привилегированных функций панели администратора была заблокирована модулем аудита безопасности.
         </p>
 
-
+        <!-- Блок технических деталей ошибки -->
         <div class="error-audit-terminal">
           <div class="terminal-bar">
             <span class="term-dot red"></span>
@@ -911,21 +820,25 @@
           </code>
         </div>
 
-
+        <!-- Кнопки безопасного выхода -->
         <div class="error-actions-cluster">
           <a href="#view-dashboard" class="action-btn btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             <span>Вернуться в личный кабинет</span>
           </a>
           <a href="#view-timecards" class="action-btn btn-outline">К моим табелям</a>
-          <a href="#modal-login" class="action-btn btn-secondary">Войти как Администратор</a>
+          <button type="button" class="action-btn btn-secondary" onclick="window.payrollApp.setCurrentUser('Администратор'); window.location.hash='#view-admin';">Авторизоваться как Администратор</button>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- =========================================================================
+       МОДАЛЬНЫЕ ОКНА И ДИАЛОГИ (ЧИСТЫЙ CSS :target)
+       ========================================================================= -->
 
+  <!-- 1. МОДАЛКА: АВТОРИЗАЦИЯ И СМЕНА РОЛИ (#modal-login) -->
   <aside id="modal-login" class="modal-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-login-heading">
     <div class="modal-card-box">
       <header class="modal-header-strip">
@@ -966,7 +879,7 @@
     </div>
   </aside>
 
-
+  <!-- 2. МОДАЛКА: ВНЕСЕНИЕ РАБОЧЕГО ВРЕМЕНИ (#modal-timecard-add) -->
   <aside id="modal-timecard-add" class="modal-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-tc-heading">
     <div class="modal-card-box">
       <header class="modal-header-strip">
@@ -1003,7 +916,7 @@
     </div>
   </aside>
 
-
+  <!-- 3. МОДАЛКА: РЕДАКТИРОВАНИЕ ТАБЕЛЯ (#modal-timecard-edit) -->
   <aside id="modal-timecard-edit" class="modal-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-edit-tc-heading">
     <div class="modal-card-box">
       <header class="modal-header-strip">
@@ -1034,7 +947,7 @@
     </div>
   </aside>
 
-
+  <!-- 4. МОДАЛКА: ПОДТВЕРЖДЕНИЕ УДАЛЕНИЯ (#modal-confirm-delete) -->
   <aside id="modal-confirm-delete" class="modal-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-del-heading">
     <div class="modal-card-box sm-box">
       <header class="modal-header-strip danger-strip">
@@ -1052,7 +965,7 @@
     </div>
   </aside>
 
-
+  <!-- 5. МОДАЛКА: ДОБАВЛЕНИЕ СОТРУДНИКА АДМИНИСТРАТОРОМ (#modal-employee-add) -->
   <aside id="modal-employee-add" class="modal-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-emp-heading">
     <div class="modal-card-box lg-box">
       <header class="modal-header-strip">
@@ -1140,7 +1053,7 @@
     </div>
   </aside>
 
-
+  <!-- 6. МОДАЛКА: ЗАЯВКА НА ОТПУСК (#modal-vacation-add) -->
   <aside id="modal-vacation-add" class="modal-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-vac-heading">
     <div class="modal-card-box">
       <header class="modal-header-strip">
@@ -1173,7 +1086,9 @@
     </div>
   </aside>
 
-
+  <!-- =========================================================================
+       НИЖНЯЯ ЧАСТЬ ПОРТАЛА (FOOTER) — ОТОБРАЖАЕТСЯ НА ВСЕХ СТРАНИЦАХ
+       ========================================================================= -->
   <footer class="app-footer">
     <div class="footer-inner-grid">
       <div class="footer-brand-box">
@@ -1220,5 +1135,6 @@
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
